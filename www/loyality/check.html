@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="N.K Sindol Petroleum - Customer Loyalty Rewards Club">
+    <title>Loyalty Club Portal | N.K Sindol Petroleum</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-navy: #0f172a;
+            --secondary-navy: #1e293b;
+            --accent-blue: #2563eb;
+            --accent-blue-hover: #1d4ed8;
+            --emerald: #059669;
+            --emerald-light: #ecfdf5;
+            --amber: #d97706;
+            --amber-light: #fffbeb;
+            --danger: #dc2626;
+            --slate-50: #f8fafc;
+            --slate-100: #f1f5f9;
+            --slate-200: #e2e8f0;
+            --slate-400: #94a3b8;
+            --slate-600: #475569;
+            --slate-700: #334155;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 18px;
+            --shadow-sm: 0 1px 3px rgba(15,23,42,0.06);
+            --shadow-md: 0 4px 12px -2px rgba(15,23,42,0.08);
+            --shadow-lg: 0 12px 28px -6px rgba(15,23,42,0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--slate-50);
+            color: var(--primary-navy);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Top Header */
+        .top-nav {
+            background-color: var(--primary-navy);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #2563eb, #10b981);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            box-shadow: 0 4px 12px rgba(37,99,235,0.3);
+        }
+
+        .brand-text h1 {
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: white;
+            line-height: 1.2;
+        }
+
+        .brand-text p {
+            font-size: 12px;
+            color: #94a3b8;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .nav-badge {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #34d399;
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Main Container */
+        .main-wrapper {
+            flex: 1;
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 32px 20px 60px 20px;
+        }
+
+        /* Hero Intro */
+        .hero-banner {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.90) 0%, rgba(30, 41, 59, 0.85) 100%),
+                        url('/assets/clp/images/indian_petrol_pump_bg.jpg') no-repeat center center !important;
+            background-size: cover !important;
+            border-radius: var(--radius-lg);
+            padding: 36px 30px;
+            color: white;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255,255,255,0.12);
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-banner::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(37,99,235,0.18) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-banner h2 {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hero-banner p {
+            font-size: 14.5px;
+            color: #cbd5e1;
+            line-height: 1.5;
+            max-width: 600px;
+        }
+
+        /* Scheme Highlight Badges */
+        .scheme-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-top: 22px;
+        }
+
+        .scheme-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            backdrop-filter: blur(4px);
+        }
+
+        .scheme-item-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #60a5fa;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .scheme-item-desc {
+            font-size: 12.5px;
+            color: #94a3b8;
+            line-height: 1.4;
+        }
+
+        /* Search Card */
+        .search-container {
+            background: #ffffff;
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-lg);
+            padding: 32px 28px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 28px;
+        }
+
+        .search-title {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .search-title h3 {
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--primary-navy);
+            letter-spacing: -0.02em;
+            margin-bottom: 6px;
+        }
+
+        .search-title p {
+            font-size: 13.5px;
+            color: var(--slate-600);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--slate-700);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .input-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-box i {
+            position: absolute;
+            left: 14px;
+            color: var(--slate-400);
+            font-size: 15px;
+        }
+
+        .input-box input {
+            width: 100%;
+            height: 46px;
+            padding: 10px 14px 10px 42px;
+            border: 1.5px solid var(--slate-200);
+            border-radius: var(--radius-sm);
+            font-size: 14.5px;
+            font-family: inherit;
+            color: var(--primary-navy);
+            background: #ffffff;
+            transition: all 0.2s ease;
+        }
+
+        .input-box input:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3.5px rgba(37,99,235,0.14);
+        }
+
+        .input-box input::placeholder {
+            color: #94a3b8;
+        }
+
+        .or-divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 4px 0;
+            color: var(--slate-400);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+        }
+
+        .or-divider::before,
+        .or-divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px dashed var(--slate-200);
+        }
+
+        .or-divider span {
+            padding: 0 12px;
+        }
+
+        .field-error {
+            color: var(--danger);
+            font-size: 12.5px;
+            font-weight: 500;
+            display: none;
+            margin-top: 4px;
+        }
+
+        .submit-btn {
+            background-color: var(--accent-blue);
+            color: #ffffff;
+            border: none;
+            border-radius: var(--radius-sm);
+            height: 48px;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 6px rgba(37,99,235,0.25);
+            margin-top: 6px;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--accent-blue-hover);
+            box-shadow: 0 4px 12px rgba(37,99,235,0.35);
+            transform: translateY(-1px);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Loading State */
+        .loading-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--accent-blue);
+        }
+
+        .loading-state i {
+            font-size: 36px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 12px;
+        }
+
+        .loading-state h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--slate-700);
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Error Box */
+        .error-alert {
+            background-color: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: var(--radius-md);
+            padding: 24px;
+            text-align: center;
+            color: #991b1b;
+            margin-bottom: 24px;
+        }
+
+        .error-alert i {
+            font-size: 36px;
+            color: var(--danger);
+            margin-bottom: 10px;
+        }
+
+        .error-alert h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ----------------------------------------------------------------------
+           DIGITAL VIP FUEL LOYALTY CARD (Results Section)
+           ---------------------------------------------------------------------- */
+        .vip-loyalty-card {
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius-lg);
+            padding: 32px 28px;
+            color: white;
+            box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.4);
+            margin-bottom: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vip-loyalty-card::before {
+            content: "";
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .card-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 22px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .customer-meta h3 {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .member-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255,255,255,0.1);
+            padding: 4px 10px;
+            border-radius: 9999px;
+            font-size: 11.5px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        .vehicle-license-plate {
+            background: #ffcc00;
+            color: #000000;
+            font-family: 'Space Grotesk', monospace;
+            font-size: 15px;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 6px;
+            letter-spacing: 0.08em;
+            border: 2px solid #000000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            text-transform: uppercase;
+        }
+
+        /* Points Hero Box */
+        .points-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            text-align: center;
+            margin-bottom: 22px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .points-caption {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #94a3b8;
+            margin-bottom: 6px;
+        }
+
+        .points-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 54px;
+            font-weight: 700;
+            color: #34d399;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            text-shadow: 0 0 30px rgba(52, 211, 153, 0.4);
+        }
+
+        .points-unit {
+            font-size: 13.5px;
+            color: #94a3b8;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        /* Customer Stats Grid */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-cell {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: var(--radius-sm);
+            padding: 14px 12px;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 2px;
+        }
+
+        .stat-cell.green .stat-num {
+            color: #34d399;
+        }
+
+        .stat-title {
+            font-size: 11px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        /* ----------------------------------------------------------------------
+           ACTIVITY SECTION (Transactions & Redemptions)
+           ---------------------------------------------------------------------- */
+        .activity-card {
+            background: #ffffff;
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 20px;
+        }
+
+        .activity-card h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-navy);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid var(--slate-100);
+            padding-bottom: 12px;
+        }
+
+        .tx-item {
+            padding: 14px 16px;
+            border-radius: var(--radius-sm);
+            background: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            transition: all 0.15s ease;
+        }
+
+        .tx-item:hover {
+            background: #ffffff;
+            border-color: var(--slate-300);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .tx-date {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--slate-400);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 3px;
+        }
+
+        .tx-details {
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--slate-700);
+        }
+
+        .badge-points-plus {
+            background-color: var(--emerald-light);
+            color: var(--emerald);
+            border: 1px solid #a7f3d0;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .badge-points-minus {
+            background-color: var(--amber-light);
+            color: var(--amber);
+            border: 1px solid #fde68a;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .gift-tag {
+            background-color: var(--slate-100);
+            color: var(--slate-700);
+            border: 1px solid var(--slate-200);
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin: 4px 4px 0 0;
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: var(--primary-navy);
+            color: #94a3b8;
+            padding: 32px 20px;
+            text-align: center;
+            font-size: 13px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            margin-top: auto;
+        }
+
+        .site-footer a {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .site-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 640px) {
+            .stats-row {
+                grid-template-columns: 1fr;
+            }
+            .card-top-row {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .points-number {
+                font-size: 42px;
+            }
+            .hero-banner {
+                padding: 24px 20px;
+            }
+            .search-container {
+                padding: 24px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <header class="top-nav">
+        <div class="nav-container">
+            <a href="#" class="brand-logo">
+                <div class="brand-icon">
+                    <i class="fas fa-gas-pump"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>N.K Sindol Petroleum</h1>
+                    <p>Customer Loyalty Club</p>
+                </div>
+            </a>
+            <div class="nav-badge">
+                <i class="fas fa-shield-alt"></i> Official Rewards
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-wrapper">
+        <!-- Hero Section -->
+        <div class="hero-banner">
+            <h2><i class="fas fa-award" style="color: #facc15;"></i> Welcome to Customer Rewards</h2>
+            <p>Refuel at any of our participating petrol pumps to accumulate loyalty liters, earn milestone rewards, and redeem premium gifts instantly.</p>
+            
+            <div class="scheme-cards">
+                <div class="scheme-item">
+                    <div class="scheme-item-title">
+                        <i class="fas fa-gas-pump"></i> 1 Liter = 1 Point
+                    </div>
+                    <div class="scheme-item-desc">
+                        Every single liter of Petrol or Diesel refueled earns you 1 verified Loyalty Point.
+                    </div>
+                </div>
+                <div class="scheme-item">
+                    <div class="scheme-item-title">
+                        <i class="fas fa-gift"></i> Milestone Gifts
+                    </div>
+                    <div class="scheme-item-desc">
+                        Redeem accumulated points for household gifts, smart accessories, and vehicle items.
+                    </div>
+                </div>
+                <div class="scheme-item">
+                    <div class="scheme-item-title">
+                        <i class="fas fa-user-friends"></i> Referral Bonus
+                    </div>
+                    <div class="scheme-item-desc">
+                        Introduce friends with your mobile number to earn bonus referral points on every visit!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Form Card -->
+        <div class="search-container">
+            <div class="search-title">
+                <h3><i class="fas fa-search" style="color: var(--accent-blue);"></i> Check Your Points Balance</h3>
+                <p>Enter your 10-digit mobile number OR your vehicle registration number</p>
+            </div>
+
+            <form id="searchForm">
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="vehicle" class="field-label">
+                            <i class="fas fa-car" style="color: var(--accent-blue);"></i> Vehicle Registration Number
+                        </label>
+                        <div class="input-box">
+                            <i class="fas fa-car"></i>
+                            <input type="text" id="vehicle" placeholder="e.g. MH04GF6292 or DL01AB1234" autocomplete="off">
+                        </div>
+                        <span id="vehicleError" class="field-error">
+                            <i class="fas fa-exclamation-circle"></i> Please enter your vehicle number or mobile number
+                        </span>
+                    </div>
+
+                    <div class="or-divider">
+                        <span>OR</span>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="mobile" class="field-label">
+                            <i class="fas fa-mobile-alt" style="color: var(--accent-blue);"></i> Registered Mobile Number
+                        </label>
+                        <div class="input-box">
+                            <i class="fas fa-phone"></i>
+                            <input type="tel" id="mobile" placeholder="e.g. 8600862791 (10 digits)" pattern="[0-9]{10}" maxlength="10">
+                        </div>
+                        <span id="mobileError" class="field-error">
+                            <i class="fas fa-exclamation-circle"></i> Mobile number must be 10 digits
+                        </span>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-search"></i> Check My Loyalty Points
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loading" class="loading-state hidden">
+            <i class="fas fa-spinner"></i>
+            <h3>Retrieving your customer records...</h3>
+        </div>
+
+        <!-- Error State -->
+        <div id="error" class="error-alert hidden">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h3>Customer Record Not Found</h3>
+            <p id="errorMessage"></p>
+        </div>
+
+        <!-- Dynamic Results Container -->
+        <div id="results" class="hidden"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p><strong>N.K Sindol Petroleum</strong> — Trusted Fuel & Customer Loyalty Partner</p>
+        <p style="margin-top: 6px; font-size: 12px; opacity: 0.8;">
+            Powered by <a href="https://abmtech.in" target="_blank" rel="noopener noreferrer">ABM Tech Pvt. Ltd.</a> | © <span id="currentYear"></span> All rights reserved.
+        </p>
+    </footer>
+
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // High-entropy token portal support
+        (async function loadTokenPortal() {
+            const token = new URLSearchParams(window.location.search).get('token');
+            if (!token) return;
+            document.getElementById('searchForm').style.display = 'none';
+            document.getElementById('loading').classList.remove('hidden');
+            try {
+                const response = await fetch(`/api/method/clp.api.get_customer_portal_by_token?token=${encodeURIComponent(token)}`, {
+                    method: 'GET',
+                    headers: {'Accept': 'application/json'}
+                });
+                const data = await response.json();
+                document.getElementById('loading').classList.add('hidden');
+                if (data.message && data.message.found) displayResults(data.message);
+                else showError(data.message?.exception || 'This customer link is invalid or expired.');
+            } catch (e) {
+                document.getElementById('loading').classList.add('hidden');
+                showError('Unable to load customer history. Please try again later.');
+            }
+        })();
+
+        // Input sanitization
+        document.getElementById('vehicle').addEventListener('input', function() {
+            this.value = this.value.toUpperCase().replace(/\s/g, '');
+        });
+
+        document.getElementById('mobile').addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+
+        // Form Submission
+        document.getElementById('searchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const vehicle = document.getElementById('vehicle').value.trim();
+            const mobile = document.getElementById('mobile').value.trim();
+            runLoyaltyLookup(vehicle, mobile);
+        });
+
+        async function runLoyaltyLookup(vehicle, mobile) {
+            document.getElementById('vehicleError').style.display = 'none';
+            document.getElementById('mobileError').style.display = 'none';
+
+            if (vehicle && vehicle.indexOf(' ') !== -1) {
+                document.getElementById('vehicleError').textContent = 'Vehicle number must not contain spaces. Please enter in continuous format e.g. MH04GF6292.';
+                document.getElementById('vehicleError').style.display = 'block';
+                return;
+            }
+
+            let cleanVehicle = (vehicle || '').trim();
+            let cleanMobile = (mobile || '').trim().replace(/[^0-9]/g, '');
+
+            // Smart detection: 10 digits entered in vehicle field
+            if (!cleanMobile && cleanVehicle.replace(/[^0-9]/g, '').length === 10 && !/[A-Za-z]/.test(cleanVehicle)) {
+                cleanMobile = cleanVehicle.replace(/[^0-9]/g, '');
+                cleanVehicle = '';
+                document.getElementById('mobile').value = cleanMobile;
+                document.getElementById('vehicle').value = '';
+            }
+
+            if (cleanMobile.length > 10) {
+                cleanMobile = cleanMobile.slice(-10);
+                document.getElementById('mobile').value = cleanMobile;
+            }
+
+            if (!cleanVehicle && !cleanMobile) {
+                document.getElementById('vehicleError').textContent = 'Please enter your vehicle number or 10-digit mobile number';
+                document.getElementById('vehicleError').style.display = 'block';
+                return;
+            }
+
+            if (cleanMobile && cleanMobile.length < 10) {
+                document.getElementById('mobileError').textContent = 'Mobile number must be at least 10 digits';
+                document.getElementById('mobileError').style.display = 'block';
+                return;
+            }
+
+            document.getElementById('loading').classList.remove('hidden');
+            document.getElementById('error').classList.add('hidden');
+            document.getElementById('results').classList.add('hidden');
+
+            try {
+                const params = new URLSearchParams();
+                if (cleanVehicle) params.set('vehicle', cleanVehicle);
+                if (cleanMobile) params.set('mobile', cleanMobile);
+
+                const response = await fetch(`/api/method/clp.api.check_loyalty_points?${params.toString()}`, {
+                    method: 'GET',
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                const data = await response.json();
+                document.getElementById('loading').classList.add('hidden');
+
+                if (response.ok && data.message && data.message.found) {
+                    displayResults(data.message);
+                } else if (response.status === 429) {
+                    showError('Too many search requests. Please wait a moment and try again.');
+                } else {
+                    showError(data.message?.error || data._server_messages || 'Customer record not found. Please check your mobile or vehicle number.');
+                }
+            } catch (error) {
+                document.getElementById('loading').classList.add('hidden');
+                showError('Unable to connect to the loyalty server. Please try again later.');
+                console.error('Error:', error);
+            }
+        }
+
+        function showError(message) {
+            document.getElementById('errorMessage').textContent = message;
+            document.getElementById('error').classList.remove('hidden');
+            document.getElementById('results').classList.add('hidden');
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, function (char) {
+                return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char];
+            });
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return 'N/A';
+            const date = new Date(dateStr);
+            if (isNaN(date.getTime())) return dateStr;
+            const options = { day: '2-digit', month: 'short', year: 'numeric' };
+            return date.toLocaleDateString('en-GB', options);
+        }
+
+        // Render Results with VIP Fuel Pass Design
+        function displayResults(data) {
+            const customer = data.customer;
+            const purchases = data.purchases || [];
+            const redemptions = data.redemptions || [];
+
+            let html = `
+                <!-- Digital VIP Fuel Loyalty Pass -->
+                <div class="vip-loyalty-card">
+                    <div class="card-top-row">
+                        <div class="customer-meta">
+                            <h3><i class="fas fa-crown" style="color: #facc15;"></i> ${escapeHtml(customer.customer_name)}</h3>
+                            <div class="member-badge">
+                                <i class="fas fa-id-card"></i> ID: ${escapeHtml(customer.name)} | Member since ${formatDate(customer.registration_date)}
+                            </div>
+                        </div>
+                        <div class="vehicle-license-plate">
+                            ${escapeHtml(customer.vehicle_number || 'VEHICLE')}
+                        </div>
+                    </div>
+
+                    <!-- Points Counter -->
+                    <div class="points-box">
+                        <div class="points-caption">Current Cycle Available Points</div>
+                        <div class="points-number">${escapeHtml(customer.current_cycle_liters)} L</div>
+                        <div class="points-unit">Redeemable Loyalty Liters</div>
+                    </div>
+
+                    <!-- Key Stats Grid -->
+                    <div class="stats-row">
+                        <div class="stat-cell">
+                            <div class="stat-num">${escapeHtml(customer.total_liters_purchased)} L</div>
+                            <div class="stat-title">Lifetime Purchased</div>
+                        </div>
+                        <div class="stat-cell green">
+                            <div class="stat-num">${escapeHtml(customer.total_gifts_received)}</div>
+                            <div class="stat-title">Gifts Redeemed</div>
+                        </div>
+                        <div class="stat-cell">
+                            <div class="stat-num">${escapeHtml(customer.referral_points_balance || 0)}</div>
+                            <div class="stat-title">Referral Points</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Fuel Purchases
+            if (purchases.length > 0) {
+                html += `
+                    <div class="activity-card">
+                        <h4><i class="fas fa-gas-pump" style="color: var(--accent-blue);"></i> Recent Fuel Purchases (${purchases.length} Entries)</h4>
+                `;
+                purchases.forEach(p => {
+                    html += `
+                        <div class="tx-item">
+                            <div>
+                                <div class="tx-date">
+                                    <i class="fas fa-calendar-alt"></i> ${formatDate(p.purchase_date)}
+                                </div>
+                                <div class="tx-details">
+                                    <strong>${escapeHtml(p.liters)} L</strong> 
+                                    ${p.fuel_type ? '(' + escapeHtml(p.fuel_type) + ')' : ''} 
+                                    | <i class="fas fa-map-marker-alt" style="color: var(--slate-400);"></i> ${escapeHtml(p.petrol_pump)}
+                                </div>
+                            </div>
+                            <span class="badge-points-plus">
+                                <i class="fas fa-plus"></i> ${escapeHtml(p.liters)} L
+                            </span>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            } else {
+                html += `
+                    <div class="activity-card" style="text-align: center; padding: 24px;">
+                        <i class="fas fa-check-circle" style="font-size: 32px; color: #10b981; margin-bottom: 10px; display: inline-block;"></i>
+                        <h4 style="margin: 0 0 6px 0; color: #0f172a; font-size: 16px;">Registered Active Member</h4>
+                        <p style="color: #64748b; margin: 0; font-size: 14px;">Every fuel purchase at our petrol pumps will add points here immediately in real-time.</p>
+                    </div>
+                `;
+            }
+
+            // Gift Redemptions
+            if (redemptions.length > 0) {
+                html += `
+                    <div class="activity-card">
+                        <h4><i class="fas fa-gift" style="color: var(--amber);"></i> Recent Gift Claims (${redemptions.length} Entries)</h4>
+                `;
+                redemptions.forEach(r => {
+                    html += `
+                        <div class="tx-item">
+                            <div>
+                                <div class="tx-date">
+                                    <i class="fas fa-calendar-alt"></i> ${formatDate(r.redemption_date)}
+                                </div>
+                                <div class="tx-details">
+                                    <i class="fas fa-map-marker-alt" style="color: var(--slate-400);"></i> ${escapeHtml(r.petrol_pump)}
+                                    <div style="margin-top: 6px;">
+                    `;
+                    if (r.items && r.items.length > 0) {
+                        r.items.forEach(item => {
+                            html += `<span class="gift-tag"><i class="fas fa-gift" style="color: #8b5cf6;"></i> ${escapeHtml(item.item_name)} (${escapeHtml(item.points_required)} L)</span>`;
+                        });
+                    } else {
+                        html += `<span style="color: #94a3b8; font-style: italic;">Gift Milestone Reward</span>`;
+                    }
+                    html += `
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="badge-points-minus">
+                                <i class="fas fa-minus"></i> ${escapeHtml(r.total_points)} L
+                            </span>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+
+            document.getElementById('results').innerHTML = html;
+            document.getElementById('results').classList.remove('hidden');
+            document.getElementById('error').classList.add('hidden');
+
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Auto-run immediately if mobile or vehicle passed in query string
+        function checkUrlParamsAndRun() {
+            const params = new URLSearchParams(window.location.search);
+            const m = params.get('mobile') || params.get('search') || params.get('phone') || params.get('q');
+            const v = params.get('vehicle');
+            if (m || v) {
+                if (m) document.getElementById('mobile').value = m.replace(/[^0-9]/g, '').slice(-10);
+                if (v) document.getElementById('vehicle').value = v.trim().toUpperCase();
+                runLoyaltyLookup(v, m);
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', checkUrlParamsAndRun);
+        } else {
+            checkUrlParamsAndRun();
+        }
+    </script>
+</body>
+</html>
